@@ -1,1 +1,51 @@
 
+name: Build FakeChess JAR
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile Java files
+        run: |
+          mkdir -p build/classes
+          javac -d build/classes Java-Chess-main/*.java
+
+      - name: Create executable JAR
+        run: |
+          jar --create \
+            --file docs/FakeChess.jar \
+            --main-class ChessGUI \
+            -C build/classes .
+
+      - name: Verify JAR
+        run: |
+          jar tf docs/FakeChess.jar
+
+      - name: Commit JAR to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/FakeChess.jar
+          git diff --cached --quiet || (
+            git commit -m "Automatically build FakeChess.jar" &&
+            git push
+          )
