@@ -18,7 +18,8 @@
       try {
         status.textContent = "Initializing CheerpJ...";
 
-        await cheerpjInit({ version: 17 });
+        await cheerpjInit({ version: 17,
+                            enabledebug: true});
 
         status.textContent = "Creating display...";
         cheerpjCreateDisplay(1050, 800);
