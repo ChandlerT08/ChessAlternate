@@ -1,19 +1,41 @@
-(async () => {
-  const status = document.getElementById("status");
 
-  try {
-    status.textContent = "Initializing CheerpJ...";
-    await cheerpjInit({ version: 17 });
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Fake Chess.com</title>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
 
-    status.textContent = "Creating display...";
-    cheerpjCreateDisplay(1050, 800);
+<body>
+  <h2>Fake Chess</h2>
+  <pre id="status">Starting CheerpJ...</pre>
 
-    status.textContent = "Loading chess game...";
-    const exitCode = await cheerpjRunJar("/app/ChessAlternate/FakeChess.jar");
+  <script>
+    (async () => {
+      const status = document.getElementById("status");
 
-    status.textContent = "Game exited with code: " + exitCode;
-  } catch (error) {
-    status.textContent = "ERROR: " + error;
-    console.error(error);
-  }
-})();
+      try {
+        status.textContent = "Initializing CheerpJ...";
+
+        await cheerpjInit({ version: 17 });
+
+        status.textContent = "Creating display...";
+        cheerpjCreateDisplay(1050, 800);
+
+        status.textContent = "Loading chess game...";
+
+        const exitCode = await cheerpjRunJar(
+          "/app/ChessAlternate/FakeChess.jar"
+        );
+
+        status.textContent = "Game exited with code: " + exitCode;
+
+      } catch (error) {
+        status.textContent = "ERROR: " + error;
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>
