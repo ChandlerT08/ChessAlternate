@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html>
 <head>
@@ -6,12 +7,29 @@
   <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
 </head>
 <body>
-<script>
-  (async () => {
-    await cheerpjInit();
-    cheerpjCreateDisplay(1050, 800);
-    await cheerpjRunJar("/app/FakeChess.jar");
-  })();
-</script>
+  <h2>Fake Chess</h2>
+  <pre id="status">Starting CheerpJ...</pre>
+
+  <script>
+    (async () => {
+      const status = document.getElementById("status");
+
+      try {
+        status.textContent = "Initializing CheerpJ...";
+        await cheerpjInit();
+
+        status.textContent = "Creating display...";
+        cheerpjCreateDisplay(1050, 800);
+
+        status.textContent = "Loading chess game...";
+        await cheerpjRunJar("/app/FakeChess.jar");
+
+        status.textContent = "Chess game launched.";
+      } catch (error) {
+        status.textContent = "ERROR: " + error;
+        console.error(error);
+      }
+    })();
+  </script>
 </body>
 </html>
